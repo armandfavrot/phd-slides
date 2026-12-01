@@ -1,0 +1,111 @@
+
+.title {
+  font-size: 60px !important;
+  /*color: red !important;*/
+}
+
+.small-output {
+  font-size: 14px !important;  /* Ajuste la taille de la police */
+}
+
+
+.small-list ul ul {
+  font-size: 0.7em;  /* Even smaller for sub-bullets */
+}
+
+
+.scrollable-table {
+    max-height: 250px; /* Adjust as needed */
+    overflow-y: auto;
+    display: block;
+    font-size: 0.6em; 
+}
+
+.scrollable-table2 {
+    max-height: 550px; /* Adjust as needed */
+    overflow-y: auto;
+    display: block;
+    font-size: 0.6em; 
+}
+
+.small-text {
+  font-size: 0.8em;
+}
+
+
+
+.tiny7-text {
+  font-size: 0.7em;
+}
+
+
+.tiny-text {
+  font-size: 0.6em;
+}
+
+.tiny2-text {
+  font-size: 0.5em;
+  margin-left: 30px;
+}
+
+.marginleft {
+  margin-left: 30px;
+}
+
+.tiny3-text {
+  font-size: 0.5em;
+}
+
+
+.tiny4-text {
+  font-size: 0.45em;
+}
+
+
+
+.center {
+  text-align: center;
+}
+
+
+.highlight-bg {
+  background-color: transparent;
+}
+
+.reveal .fragment.highlight-bg.visible {
+  background-color: #ffff00; /* Couleur qui apparaît après le clic */
+}
+
+
+.reveal h1 {
+  font-size: 60px; 
+}
+
+
+
+.bold-temp {
+  font-weight: normal;
+}
+.bold-temp.current-fragment {
+  font-weight: bold;
+}
+
+.unbold-temp {
+  font-weight: bold;
+}
+.unbold-temp.current-fragment {
+  font-weight: normal;
+}
+
+
+
+.references {
+  font-size: 0.7em;      /* Reduce font size */
+  line-height: 1.6;      /* Increase vertical spacing */
+}
+
+
+
+.references > div {
+  margin-bottom: 1em; /* Increase vertical space between the entries */
+}

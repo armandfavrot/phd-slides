@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="254" viewBox="0 0 330 254">
+  <defs>
+    <marker id="flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#216a70"/>
+    </marker>
+  </defs>
+
+  <path d="M76 84 H246 V140 H76Z" fill="#e4eff0"/>
+  <path d="M76 140 H246 V165 H76Z" fill="#e9d3ab"/>
+  <path d="M76 165 H246 V229 H76Z" fill="#eee4d3"/>
+  <g fill="none" stroke="#216a70" stroke-width="2">
+    <path d="M103 84 H76 V229 H246 V84 H219 M205 84 H117 M76 140 H246 M76 165 H246"/>
+    <path d="M103 47 V108 M117 47 V108 M205 47 V108 M219 47 V108"/>
+  </g>
+
+  <g fill="none" stroke="#216a70" stroke-width="2" stroke-linecap="round" marker-end="url(#flow)">
+    <path d="M110 39 V99"/>
+    <path d="M212 99 V39"/>
+    <path d="M131 126 H191"/>
+  </g>
+
+  <g fill="#243a43" font-family="Times New Roman, Times, serif" font-size="21">
+    <text x="99" y="48" text-anchor="end"><tspan font-style="italic">C</tspan><tspan font-size="15" dy="5">NH₃,in</tspan></text>
+    <text x="225" y="48"><tspan font-style="italic">C</tspan><tspan font-size="15" dy="5">NH₃,out</tspan></text>
+    <text x="161" y="119" text-anchor="middle" font-style="italic">Q</text>
+    <text x="68" y="158" text-anchor="end" font-size="18">fertilizer</text>
+    <text x="68" y="204" text-anchor="end" font-size="18">soil</text>
+    <text x="254" y="147" font-style="italic">A</text>
+    <text x="254" y="166" font-size="14">experimental<tspan x="254" dy="15">surface</tspan></text>
+  </g>
+</svg>

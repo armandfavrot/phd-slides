@@ -1,0 +1,37 @@
+/* Use the defence deck's background and navigation around the MIA content. */
+html,
+body,
+.reveal-viewport,
+.reveal,
+.reveal .backgrounds,
+.reveal .slide-background {
+  background: transparent !important;
+}
+
+.reveal .controls {
+  display: none !important;
+}
+
+.reveal {
+  --r-main-font: "Times New Roman", "Nimbus Roman", "Liberation Serif", serif;
+  --r-heading-font: var(--r-main-font);
+}
+
+.reveal .model-diagram {
+  display: block;
+  font-family: var(--r-main-font);
+  font-size: 35px;
+  fill: black;
+}
+
+.reveal .model-diagram path {
+  fill: none;
+  stroke: black;
+  stroke-width: 3;
+}
+
+.reveal .mia-relu-arrow {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
