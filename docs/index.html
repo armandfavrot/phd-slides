@@ -343,7 +343,7 @@ From total losses to emission dynamics
 
 <div class="nh3-challenge-panels">
   <div class="fragment fade-in-then-out nh3-challenge-process" data-fragment-index="0">
-    <svg class="nh3-challenge-cycle" viewbox="0 0 650 335" role="img" aria-label="Fertilizer supplies organic nitrogen to the soil. Mineralization releases ammonium, which can nitrify to nitrate. Plants take up mineral nitrogen, and ammonia can volatilize into the air.">
+    <svg class="nh3-challenge-cycle" viewbox="0 0 650 335" role="img" aria-label="Fertilizer supplies both organic nitrogen and ammonium to the soil. Mineralization also releases ammonium, which can nitrify to nitrate. Plants take up mineral nitrogen, and ammonia can volatilize into the air.">
       <defs><marker id="challenge-n-tip" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="4" markerheight="4" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="context-stroke"></path></marker></defs>
       <rect x="0" y="141" width="650" height="194" rx="8" fill="#eee4d3"></rect>
       <path d="M0 141H650" stroke="#8d7558" stroke-width="3"></path>
@@ -354,6 +354,7 @@ From total losses to emission dynamics
       </g>
       <g fill="none" stroke="#216a70" stroke-width="3" marker-end="url(#challenge-n-tip)">
         <path d="M77 79V220"></path>
+        <path d="M77 165H263Q278 165 278 180V207Q278 225 293 236"></path>
         <path d="M142 249H264"></path>
         <path d="M342 249H473"></path>
         <path d="M526 227C536 223 542 214 546 202"></path>
@@ -404,7 +405,7 @@ From total losses to emission dynamics
         <span>New agricultural practices</span>
         <span>New fertilizer products</span>
       </div>
-      <div class="nh3-challenge-products">Digestates · Compost · Recycled fertilizers · Enhanced-efficiency fertilizers and additives</div>
+      <div class="nh3-challenge-products">Digestates · Compost · Enhanced-efficiency fertilizers and additives</div>
     </div>
     <div class="nh3-challenge-data">
       <span>Conventional cattle and pig manures<br><strong>Better documented</strong></span>
@@ -413,7 +414,7 @@ From total losses to emission dynamics
   </div>
 </div>
 <aside class="notes">
-<p>La nitrification transforme l’ammonium en nitrate. Les plantes peuvent absorber ces deux formes minérales. Le schéma reprend les éléments visuels de la diapo sur le devenir de l’azote après fertilisation et illustre seulement les principaux flux.</p>
+<p>Les engrais organiques comme les lisiers apportent à la fois de l’azote organique et de l’ammonium. La minéralisation fournit aussi de l’ammonium, que la nitrification transforme en nitrate. Les plantes peuvent absorber ces deux formes minérales. Le schéma reprend les éléments visuels de la diapo sur le devenir de l’azote après fertilisation et illustre seulement les principaux flux.</p>
 <p>Les deux groupes illustrent la diversité des principes de mesure. L’échantillonnage passif calibré figure parmi les méthodes alternatives.</p>
 <p>Les émissions des lisiers de bovins et de porcs sont relativement bien documentées. Les mesures sont plus rares pour certains produits émergents et certaines conditions d’épandage. Cette diversité et le manque de données compliquent la construction de modèles de prédiction.</p>
 <style type="text/css">
@@ -3095,7 +3096,7 @@ fraction of applied TAN remaining at time <span class="math inline">\(t\)</span>
           display:block!important;
       }</style></aside>
 </section>
-<section id="from-the-benchmark-to-the-reservoir" class="slide level2 comparison-slide smaller scrollable">
+<section id="from-the-benchmark-to-the-reservoir" class="slide level2 comparison-slide">
 <h2>From the benchmark to the reservoir</h2>
 <div class="reservoir-comparison">
   <div class="reservoir-comparison-y">Cumulative emission (kg N–NH₃ ha⁻¹)</div>
@@ -3135,6 +3136,146 @@ fraction of applied TAN remaining at time <span class="math inline">\(t\)</span>
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="main-conclusions" class="slide level2">
+<h2>Main conclusions</h2>
+<div class="main-conclusions">
+  <div class="main-conclusions-row">
+    <span class="main-conclusions-number">1</span>
+    <h3>Can we better predict final cumulative emissions?</h3>
+    <p><strong>Yes</strong> — standard ML reduced prediction errors compared with the semi-empirical ALFAM2 model.</p>
+  </div>
+
+  <div class="main-conclusions-row fragment" data-fragment-index="0">
+    <span class="main-conclusions-number">2</span>
+    <h3>Can final-emission prediction be improved by modelling the full emission dynamics?</h3>
+    <p><strong>Yes</strong> — RNNs improved trajectory prediction and final cumulative-emission accuracy.</p>
+  </div>
+
+  <div class="main-conclusions-row fragment" data-fragment-index="1">
+    <span class="main-conclusions-number">3</span>
+    <h3>Can models be extended to poorly represented conditions?</h3>
+    <p><strong>Only partly</strong> — standard fine-tuning did not provide consistent gains over models trained only on the limited target data.</p>
+  </div>
+
+  <div class="main-conclusions-row fragment" data-fragment-index="2">
+    <span class="main-conclusions-number">4</span>
+    <h3>How can dynamic ML models better respect the physical behaviour of ammonia emissions?</h3>
+    <p><strong>Physically motivated designs help</strong> — the reservoir formulation strongly reduced inconsistent behaviour without degrading predictive accuracy.</p>
+  </div>
+
+  <div class="main-conclusions-package fragment" data-fragment-index="3">
+    <div class="main-conclusions-package-label">
+      <h3>nh3pred</h3>
+      <div class="main-conclusions-package-icons">
+        <img src="assets/mia-dynamic/images/logo_python.png" alt="Python">
+        <a href="https://pypi.org/project/nh3pred/" aria-label="nh3pred on PyPI">PyPI</a>
+      </div>
+    </div>
+    <div>
+      <div class="main-conclusions-package-flow">
+        <span><strong>Chapter 2</strong> · first package version</span>
+        <span class="main-conclusions-arrow" aria-hidden="true">→</span>
+        <span><strong>Chapter 4</strong> · updated, physically improved version</span>
+      </div>
+      <p class="main-conclusions-uses">Scenario analysis · Comparison with ALFAM2</p>
+      <p class="main-conclusions-package-note">Used by Sasha Hafner to explore scenarios and compare predictions with ALFAM2</p>
+    </div>
+  </div>
+</div>
+</section>
+<section id="perspectives-foundation-models" class="slide level2">
+<h2>Perspectives — Explore new ML approaches</h2>
+<div class="perspectives-foundation-intro">
+<div>
+<p><strong>Tabular foundation models</strong><br>
+Pretrained on many tabular tasks and reused on a new dataset</p>
+</div>
+<div class="perspectives-model-refs">
+<p><strong>TabICLv2</strong> · <a href="https://proceedings.mlr.press/v306/qu26a.html"><span class="citation" data-cites="qu2026tabiclv2">Qu et al. (2026)</span></a><br>
+<strong>TabPFN</strong> · <a href="https://doi.org/10.1038/s41586-024-08328-6"><span class="citation" data-cites="hollmann2025accurate">Hollmann et al. (2025)</span></a></p>
+</div>
+</div>
+<div class="perspectives-foundation-plot fragment custom" data-fragment-index="0">
+<p><img src="assets/foundation-perspectives.svg" alt="Ten-fold cross-validation MAE for ALFAM2, Lasso, Random forest and Gradient boosting."> <img class="fragment custom" data-fragment-index="1" src="assets/foundation-perspectives-models.svg" alt="MAE boxplots for TabICLv2 and TabPFN on the same axes."></p>
+</div>
+</section>
+<section id="perspectives-data-and-models" class="slide level2">
+<h2>Perspectives — Better exploit experimental data</h2>
+<div class="perspectives-data">
+  <ol class="perspectives-data-nav" aria-label="Research directions">
+    <li><span>01 ·</span> Use the structure of the data</li>
+    <li><span>02 ·</span> Combine end-point and trajectory data</li>
+    <li><span>03 ·</span> Improve transfer to poorly represented conditions</li>
+    <li><span>04 ·</span> Revisit temporal data augmentation</li>
+  </ol>
+
+  <div class="perspectives-illustrations">
+    <div class="perspectives-view perspectives-view-initial">
+      <img src="assets/perspectives-data-hierarchy.svg" alt="Danish experiment 601, with two treatments and eight replicate plots per treatment, shown with their ammonia-emission trajectories.">
+    </div>
+
+    <div class="perspectives-view fragment custom" data-fragment-index="0" data-perspective="2">
+      <h3>More experimental data are available</h3>
+      <img src="assets/perspectives-data-overlap.svg" alt="Publication counts and overlaps across ALFAM2, DATAMAN, ELFE NH3 and two literature compilations.">
+    </div>
+
+    <div class="perspectives-view fragment custom" data-fragment-index="1" data-perspective="2">
+      <img src="assets/perspectives-data-joint.svg" alt="ALFAM2 and DATAMAN experiments feed a shared encoder, with separate dynamic RNN and final-cumulative MLP heads and a joint objective.">
+    </div>
+
+    <div class="perspectives-view fragment custom" data-fragment-index="2" data-perspective="3">
+      <div class="perspectives-transfer">
+        <h3>Beyond standard fine-tuning</h3>
+        <div class="perspectives-transfer-inputs">
+          <div>Source data</div><span aria-hidden="true">+</span><div>Scarce target data</div>
+        </div>
+        <span class="perspectives-data-arrow" aria-hidden="true">↓</span>
+        <strong class="perspectives-transfer-shared">Shared representation</strong>
+        <svg class="perspectives-transfer-branches" viewbox="0 0 720 76" aria-hidden="true">
+          <path d="M360 0V71 M120 71V35H600V71 M115 65l5 6 5-6 M355 65l5 6 5-6 M595 65l5 6 5-6"></path>
+        </svg>
+        <div class="perspectives-transfer-mechanisms">
+          <div><strong>Pivot variables</strong><small>Align domains using shared predictors</small></div>
+          <div><strong>Adapters</strong><small>Train small domain-specific modules</small></div>
+          <div><strong>Specific prediction heads</strong><small>Adapt outputs to each domain or measurement setting</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="perspectives-view fragment custom" data-fragment-index="3" data-perspective="4">
+      <div class="perspectives-temporal">
+        <div class="perspectives-temporal-option perspectives-temporal-interpolation">
+          <div><h3>Interpolation</h3><p>Creates intermediate observations</p></div>
+          <svg viewbox="0 0 366 116" role="img" aria-label="The same four observed time points, with hollow synthetic points added on the second timeline.">
+            <path d="M15 22H351 M15 94H351 M183 41V74 M177 68l6 6 6-6"></path>
+            <g fill="#52666e">
+              <circle cx="25" cy="22" r="5"></circle><circle cx="110" cy="22" r="5"></circle><circle cx="254" cy="22" r="5"></circle><circle cx="341" cy="22" r="5"></circle>
+              <circle cx="25" cy="94" r="5"></circle><circle cx="110" cy="94" r="5"></circle><circle cx="254" cy="94" r="5"></circle><circle cx="341" cy="94" r="5"></circle>
+            </g>
+            <g fill="#f3f8fa">
+              <circle cx="67" cy="94" r="5"></circle><circle cx="158" cy="94" r="5"></circle><circle cx="206" cy="94" r="5"></circle><circle cx="298" cy="94" r="5"></circle>
+            </g>
+          </svg>
+        </div>
+        <div class="perspectives-temporal-option perspectives-temporal-aggregation">
+          <div><h3>Interval aggregation</h3><p>Combines observed intervals into coarser sequences</p></div>
+          <svg viewbox="0 0 366 116" role="img" aria-label="Three consecutive observed intervals merge into one interval with the same outer endpoints.">
+            <path d="M25 22H341 M25 10V34 M110 10V34 M254 10V34 M341 10V34 M183 41V74 M177 68l6 6 6-6 M25 94H341 M25 82V106 M341 82V106"></path>
+          </svg>
+        </div>
+        <div class="perspectives-temporal-takeaway">Augment sequences without creating synthetic intermediate observations</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<section id="perspectives-reliable-predictions" class="slide level2 smaller scrollable">
+<h2>Perspectives — Toward more reliable predictions</h2>
+<ul>
+<li>Integrate more physical knowledge</li>
+<li>Quantify predictive uncertainty</li>
+</ul>
 <div id="refs" class="slide-citation-references references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-beaudor2025evaluating" class="csl-entry" role="listitem">
 Beaudor, Maureen, Didier Hauglustaine, Juliette Lathière, Martin Van Damme, Lieven Clarisse, and Nicolas Vuichard. 2025. <span>“Evaluating Present-Day and Future Impacts of Agricultural Ammonia Emissions on Atmospheric Chemistry and Climate.”</span> <em>Atmospheric Chemistry and Physics</em> 25 (4): 2017–46. https://doi.org/<a href="https://doi.org/10.5194/acp-25-2017-2025">https://doi.org/10.5194/acp-25-2017-2025</a>.
@@ -3169,6 +3310,9 @@ Hafner, Sasha D., Andreas Pacholski, Shabtai Bittman, Marco Carozzi, Martin Chan
 <div id="ref-hafner2025improved" class="csl-entry" role="listitem">
 Hafner, Sasha D, Johanna Pedersen, Roland Fuß, Jesper Nørlem Kamp, Frederik Rask Dalby, Barbara Amon, Andreas Pacholski, Anders Peter S Adamsen, and Sven Gjedde Sommer. 2025. <span>“Improved Tools for Estimation of Ammonia Emission from Field-Applied Animal Slurry: Refinement of the ALFAM2 Model and Database.”</span> <em>Atmos. Environ.</em> 340: 120910. https://doi.org/<a href="https://doi.org/10.1016/j.atmosenv.2024.120910">https://doi.org/10.1016/j.atmosenv.2024.120910</a>.
 </div>
+<div id="ref-hollmann2025accurate" class="csl-entry" role="listitem">
+Hollmann, Noah, Samuel Müller, Lennart Purucker, Arjun Krishnakumar, Max Körfer, Shi Bin Hoo, Robin Tibor Schirrmeister, and Frank Hutter. 2025. <span>“Accurate Predictions on Small Data with a Tabular Foundation Model.”</span> <em>Nature</em> 637 (8045): 319–26. https://doi.org/<a href="https://doi.org/10.1038/s41586-024-08328-6">https://doi.org/10.1038/s41586-024-08328-6</a>.
+</div>
 <div id="ref-huijsmans2018model" class="csl-entry" role="listitem">
 Huijsmans, JFM, GD Vermeulen, JMG Hol, and PW Goedhart. 2018. <span>“A Model for Estimating Seasonal Trends of Ammonia Emission from Cattle Manure Applied to Grassland in the Netherlands.”</span> <em>Atmos. Environ.</em> 173: 231–38. https://doi.org/<a href="https://doi.org/10.1016/j.atmosenv.2017.10.050">https://doi.org/10.1016/j.atmosenv.2017.10.050</a>.
 </div>
@@ -3198,6 +3342,9 @@ Paulot, F, DJ Jacob, MT Johnson, TG Bell, AR Baker, WC Keene, ID Lima, SC Doney,
 </div>
 <div id="ref-plochl2001neural" class="csl-entry" role="listitem">
 Plöchl, Matthias. 2001. <span>“Neural Network Approach for Modelling Ammonia Emission After Manure Application on the Field.”</span> <em>Atmos. Environ.</em> 35 (33): 5833–41. https://doi.org/<a href="https://doi.org/10.1016/S1352-2310(01)00281-3">https://doi.org/10.1016/S1352-2310(01)00281-3</a>.
+</div>
+<div id="ref-qu2026tabiclv2" class="csl-entry" role="listitem">
+Qu, Jingang, David HolzmÃžller, GaÃŦl Varoquaux, and Marine Le Morvan. 2026. <span>“TabICLv2: A Better, Faster, Scalable, and Open Tabular Foundation Model.”</span> <em>arXiv Preprint arXiv:2602.11139</em>. https://doi.org/<a href="https://doi.org/10.48550/arXiv.2602.11139">https://doi.org/10.48550/arXiv.2602.11139</a>.
 </div>
 <div id="ref-ramanantenasoa2019meta" class="csl-entry" role="listitem">
 Ramanantenasoa, Maharavo Marie Julie, Sophie Génermont, Jean-Marc Gilliot, Carole Bedos, and David Makowski. 2019. <span>“Meta-Modeling Methods for Estimating Ammonia Volatilization from Nitrogen Fertilizer and Manure Applications.”</span> <em>J. Environ. Manag.</em> 236: 195–205. https://doi.org/<a href="https://doi.org/10.1016/j.jenvman.2019.01.066">https://doi.org/10.1016/j.jenvman.2019.01.066</a>.

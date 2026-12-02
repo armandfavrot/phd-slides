@@ -1465,3 +1465,338 @@
 .reveal .tippy-box[data-theme~="citation-reference"] .tippy-arrow {color:#f7fbfc}
 .reveal .tippy-box[data-theme~="citation-reference"] .tippy-content {padding:9px 13px}
 .reveal .tippy-box[data-theme~="citation-reference"] .csl-entry + .csl-entry {margin-top:8px}
+
+/* Closing synthesis */
+.reveal .main-conclusions {
+  display:grid;
+  gap:12px;
+}
+.reveal .main-conclusions-row {
+  display:grid;
+  grid-template-columns:40px minmax(0, .85fr) minmax(0, 1.15fr);
+  gap:17px;
+  min-height:104px;
+  box-sizing:border-box;
+  align-items:center;
+  padding:12px 19px;
+  border:1px solid #aebfc2;
+  border-radius:6px;
+  background:#f3f8fa;
+}
+.reveal #main-conclusions .main-conclusions-row h3,
+.reveal .main-conclusions-row p {
+  margin:0;
+  font-size:24px;
+  line-height:1.2;
+}
+.reveal .main-conclusions-number {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#deeaef;
+  color:#000080;
+  font-size:22px;
+  font-weight:bold;
+}
+.reveal .main-conclusions-row p strong {color:#000080}
+.reveal .main-conclusions-package {
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr);
+  align-items:center;
+  gap:18px;
+  min-height:137px;
+  box-sizing:border-box;
+  padding:13px 19px;
+  border:1px solid #9ab4b9;
+  border-left:5px solid #000080;
+  border-radius:6px;
+  background:#e4eff0;
+}
+.reveal #main-conclusions .main-conclusions-package-label h3 {margin:0 0 6px;font-size:30px;font-weight:bold}
+.reveal .main-conclusions-package-icons {display:flex;align-items:center;gap:12px}
+.reveal .main-conclusions-package-icons img {width:76px;height:26px;object-fit:contain;margin:0}
+.reveal .main-conclusions-package-icons a {
+  padding:3px 8px;
+  border:1px solid #7ba7b4;
+  border-radius:5px;
+  background:#f3f8fa;
+  color:#000080;
+  font-size:17px;
+  font-weight:bold;
+  line-height:1;
+}
+.reveal .main-conclusions-package-flow {display:flex;flex-wrap:wrap;align-items:center;gap:4px 11px;font-size:21px}
+.reveal .main-conclusions-arrow {color:#000080}
+.reveal .main-conclusions-uses {margin:5px 0 2px;font-size:23px;font-weight:bold}
+.reveal .main-conclusions-package-note {margin:0;color:#466771;font-size:20px}
+
+/* Perspectives on modelling and experimental data */
+.reveal .perspectives-foundation-intro {
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  align-items:center;
+  gap:20px;
+  max-width:1100px;
+  margin:44px auto 48px;
+}
+.reveal .perspectives-foundation-intro > div {
+  padding:8px 13px;
+  border-left:3px solid #216a70;
+  background:#f3f8fa;
+}
+.reveal .perspectives-foundation-intro p {margin:0;font-size:24px;line-height:1.21}
+.reveal .perspectives-model-refs strong {color:#893e3b}
+.reveal .perspectives-foundation-plot {position:relative;width:1100px;max-width:100%;margin:0 auto}
+.reveal .perspectives-foundation-plot img {display:block;width:100%;max-width:none;height:auto;max-height:none;margin:0}
+.reveal .perspectives-foundation-plot img.fragment {position:absolute;inset:0}
+.reveal .perspectives-foundation-plot.fragment,
+.reveal .perspectives-foundation-plot .fragment {
+  transition:none;
+  will-change:auto;
+}
+.reveal .perspectives-foundation-plot.fragment:not(.visible),
+.reveal .perspectives-foundation-plot .fragment:not(.visible) {
+  visibility:hidden;
+}
+.reveal .perspectives-data {
+  display:grid;
+  grid-template-columns:minmax(0,31fr) minmax(0,69fr);
+  grid-template-rows:minmax(0,1fr);
+  gap:25px;
+  height:570px;
+}
+.reveal .perspectives-data-nav {
+  display:grid;
+  align-content:center;
+  gap:17px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.reveal .perspectives-data-nav li {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  align-items:baseline;
+  padding:16px 13px;
+  border:1px solid #aebfc2;
+  border-left:4px solid #aebfc2;
+  border-radius:6px;
+  background:#edf4f6;
+  color:#51676e;
+  opacity:.42;
+  font-size:26px;
+  line-height:1.16;
+}
+.reveal .perspectives-data-nav li span {font-size:21px}
+/* Reveal clears current-fragment as the outgoing slide fades. Keep its last visible view. */
+.reveal .perspectives-data:not(:has(.perspectives-view.visible)) li:nth-child(1),
+.reveal .perspectives-data:has([data-perspective="2"].visible):not(:has([data-perspective="3"].visible, [data-perspective="4"].visible)) li:nth-child(2),
+.reveal .perspectives-data:has([data-perspective="3"].visible):not(:has([data-perspective="4"].visible)) li:nth-child(3),
+.reveal .perspectives-data:has([data-perspective="4"].visible) li:nth-child(4) {
+  border-color:#8199ad;
+  border-left-color:#000080;
+  background:#f7fbfd;
+  color:#243a43;
+  opacity:1;
+}
+.reveal .perspectives-illustrations {
+  display:grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  min-height:0;
+}
+.reveal .perspectives-illustrations .perspectives-view {
+  grid-area:1 / 1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:0;
+  visibility:hidden;
+  transition:none;
+}
+.reveal .perspectives-data:not(:has(.perspectives-view.visible)) .perspectives-view-initial,
+.reveal .perspectives-illustrations .perspectives-view.visible:not(:has(~ .perspectives-view.visible)) {visibility:visible}
+.reveal .perspectives-view img {
+  display:block;
+  min-height:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:100%;
+  margin:0;
+  object-fit:contain;
+}
+.reveal .perspectives-view[data-fragment-index="0"] img {width:73%;height:auto}
+.reveal #perspectives-data-and-models .perspectives-view h3 {
+  flex:none;
+  margin:0;
+  font-size:28px;
+  line-height:1.13;
+}
+.reveal .perspectives-transfer {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:min(100%, 760px);
+  text-align:center;
+}
+.reveal .perspectives-transfer-inputs {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:28px;
+}
+.reveal .perspectives-transfer-inputs div,
+.reveal .perspectives-transfer-shared,
+.reveal .perspectives-transfer-mechanisms > div {
+  padding:12px 16px;
+  border:1px solid #aebfc2;
+  border-radius:6px;
+  background:#f3f8fa;
+  font-size:24px;
+  line-height:1.15;
+}
+.reveal .perspectives-transfer-inputs div:last-child {background:#e5e9f2}
+.reveal .perspectives-data-arrow,.reveal .perspectives-transfer-inputs span {color:#000080;font-size:26px}
+.reveal .perspectives-transfer-shared {background:#e1eeee}
+.reveal .perspectives-transfer-branches {
+  display:block;
+  width:100%;
+  height:76px;
+  overflow:visible;
+  fill:none;
+  stroke:#000080;
+  stroke-width:1.5;
+}
+.reveal .perspectives-transfer-mechanisms {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+}
+.reveal .perspectives-transfer-mechanisms small {
+  display:block;
+  margin-top:10px;
+  font-size:20px;
+}
+.reveal .perspectives-temporal {
+  display:grid;
+  gap:19px;
+  width:min(100%, 775px);
+}
+.reveal .perspectives-temporal-option {
+  display:grid;
+  grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+  gap:16px;
+  align-items:center;
+  padding:17px 18px;
+  border:1px solid #aebfc2;
+  border-radius:6px;
+  background:#eef4f7;
+  color:#51676e;
+}
+.reveal .perspectives-temporal-option p {margin:8px 0 0;font-size:22px;line-height:1.2}
+.reveal .perspectives-temporal-aggregation {background:#e6f0f3;border-left:4px solid #000080;color:#243a43}
+.reveal .perspectives-temporal-option svg {
+  display:block;
+  width:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.reveal .perspectives-temporal-aggregation svg {color:#000080}
+.reveal .perspectives-temporal-takeaway {
+  padding:10px 15px;
+  border-left:4px solid #000080;
+  background:#f3f8fa;
+  font-size:23px;
+  line-height:1.2;
+}
+
+/* Perspectives on physical knowledge and prediction intervals */
+.reveal .reliable-predictions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.reveal .reliable-card {
+  box-sizing:border-box;
+  min-height:503px;
+  padding:15px 19px 16px;
+  border:1px solid #aebfc2;
+  border-top:4px solid #216a70;
+  border-radius:7px;
+  background:#f3f8fa;
+}
+.reveal .reliable-uncertainty {border-top-color:#6e6797}
+.reveal #perspectives-reliable-predictions .reliable-card h3 {
+  margin:0 0 15px;
+  font-size:29px;
+  line-height:1.13;
+  font-weight:bold;
+}
+.reveal .reliable-progression {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1.18fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:6px;
+  text-align:center;
+}
+.reveal .reliable-progression > div {
+  padding:9px 5px;
+  background:#e9f1f3;
+  border-radius:5px;
+  font-size:20px;
+  line-height:1.16;
+}
+.reveal .reliable-progression > span,
+.reveal .reliable-interval-label span {color:#000080}
+.reveal .reliable-progression .reliable-current {background:#d7e9e9}
+.reveal .reliable-current small {display:block;margin-top:3px;font-size:15px}
+.reveal .reliable-process {margin-top:23px;text-align:center}
+.reveal .reliable-input {
+  width:fit-content;
+  margin:auto;
+  padding:5px 16px;
+  border:1px solid #89a8ae;
+  border-radius:5px;
+  background:#e4eff0;
+  font-weight:bold;
+  font-size:22px;
+}
+.reveal .reliable-process svg {display:block;width:100%;height:34px;fill:none;stroke:#000080;stroke-width:1.4}
+.reveal .reliable-pathways {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.reveal .reliable-pathways div {
+  display:grid;
+  align-content:center;
+  min-height:48px;
+  padding:4px;
+  background:#e4eff0;
+  border-radius:4px;
+  font-size:20px;
+  line-height:1.14;
+}
+.reveal .reliable-process-examples {
+  display:grid;
+  gap:10px;
+  margin:27px 0 0;
+  padding-left:25px;
+  font-size:22px;
+  line-height:1.2;
+}
+.reveal .reliable-process-examples li::marker {color:#000080}
+.reveal .reliable-process-examples small {display:block;margin-top:3px;color:#466771;font-size:17px}
+.reveal .reliable-interval-label {text-align:center;font-size:23px}
+.reveal .reliable-interval-plot {display:block;width:100%;height:auto;margin:12px auto 4px;fill:#243a43;font-size:18px}
+.reveal .reliable-plot-grid {fill:none;stroke:#dbe5e9;stroke-width:1}
+.reveal .reliable-plot-axes {fill:none;stroke:#466771;stroke-width:1.4}
+.reveal .reliable-band {fill:#dfdcec;stroke:#8880aa;stroke-width:1.1}
+.reveal .reliable-curve {fill:none;stroke:#000080;stroke-width:3}
+.reveal .reliable-motivations {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;text-align:center}
+.reveal .reliable-motivations div {padding:8px 4px;background:#ece9f3;border-radius:4px;font-size:18px;line-height:1.19}
+.reveal .takeaway.reliable-takeaway {position:static;margin-top:17px;text-align:center;font-size:23px}
