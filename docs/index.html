@@ -724,16 +724,16 @@ Tree-based models and neural networks
   <div><strong>Temporal trajectories</strong> → RNN</div>
 </div>
 </section>
-<section id="machine-learning-for-nh₃-emissions" class="slide level2">
+<section id="machine-learning-for-nh₃-emissions" class="slide level2 ml-roadmap-available">
 <h2>Machine learning for NH₃ emissions</h2>
 <div class="ml-intro-roadmap">
   <div class="nh3-impacts-source">Machine learning for NH₃ emissions</div>
-  <div class="nh3-prediction-branches fragment">
+  <div class="nh3-prediction-branches">
     <div>
       <svg class="nh3-impacts-link" viewbox="0 0 450 64" preserveaspectratio="none" aria-hidden="true">
         <path d="M450 0V22H225V60m-6-6 6 6 6-6"></path>
       </svg>
-      <div class="nh3-prediction-heading">
+      <div class="nh3-prediction-heading ml-roadmap-data">
         <svg class="nh3-impact-icon" viewbox="0 0 48 48" aria-hidden="true">
           <ellipse cx="24" cy="11" rx="15" ry="6"></ellipse>
           <path d="M9 11v25c0 8 30 8 30 0V11M9 19c0 8 30 8 30 0M9 28c0 8 30 8 30 0"></path>
@@ -746,7 +746,7 @@ Tree-based models and neural networks
       <svg class="nh3-impacts-link" viewbox="0 0 450 64" preserveaspectratio="none" aria-hidden="true">
         <path d="M0 0V22H225V60m-6-6 6 6 6-6"></path>
       </svg>
-      <div class="nh3-prediction-heading nh3-prediction-dynamic">
+      <div class="nh3-prediction-heading nh3-prediction-dynamic ml-roadmap-previous">
         <svg class="nh3-impact-icon" viewbox="0 0 48 48" aria-hidden="true">
           <path d="M13 34H7V6h25l7 7v26H13zm19-28v8h7M18 19h15m-15 6h15m-15 6h11"></path>
         </svg>
@@ -756,6 +756,8 @@ Tree-based models and neural networks
     </div>
   </div>
 </div>
+<span class="ml-roadmap-show-branches fragment" data-fragment-index="0" aria-hidden="true"></span>
+<span class="ml-roadmap-activate fragment" data-fragment-index="1" aria-hidden="true"></span>
 <aside class="notes">
 <p>Before presenting the thesis objectives, look at the data available for training and the previous applications of machine learning to ammonia-emission prediction.</p>
 <style type="text/css">
@@ -1040,81 +1042,151 @@ F_{\mathrm{NH_3}}
           display:block!important;
       }</style></aside>
 </section>
+<section id="machine-learning-previous-work-transition" class="slide level2 ml-roadmap-literature">
+<h2>Machine learning for NH₃ emissions</h2>
+<div class="ml-intro-roadmap">
+  <div class="nh3-impacts-source">Machine learning for NH₃ emissions</div>
+  <div class="nh3-prediction-branches">
+    <div>
+      <svg class="nh3-impacts-link" viewbox="0 0 450 64" preserveaspectratio="none" aria-hidden="true">
+        <path d="M450 0V22H225V60m-6-6 6 6 6-6"></path>
+      </svg>
+      <div class="nh3-prediction-heading ml-roadmap-data">
+        <svg class="nh3-impact-icon" viewbox="0 0 48 48" aria-hidden="true">
+          <ellipse cx="24" cy="11" rx="15" ry="6"></ellipse>
+          <path d="M9 11v25c0 8 30 8 30 0V11M9 19c0 8 30 8 30 0M9 28c0 8 30 8 30 0"></path>
+        </svg>
+        <h3>Available data</h3>
+        <p>What can we train on?</p>
+      </div>
+    </div>
+    <div>
+      <svg class="nh3-impacts-link" viewbox="0 0 450 64" preserveaspectratio="none" aria-hidden="true">
+        <path d="M0 0V22H225V60m-6-6 6 6 6-6"></path>
+      </svg>
+      <div class="nh3-prediction-heading nh3-prediction-dynamic ml-roadmap-previous">
+        <svg class="nh3-impact-icon" viewbox="0 0 48 48" aria-hidden="true">
+          <path d="M13 34H7V6h25l7 7v26H13zm19-28v8h7M18 19h15m-15 6h15m-15 6h11"></path>
+        </svg>
+        <h3>Previous ML work</h3>
+        <p>What has already been done?</p>
+      </div>
+    </div>
+  </div>
+</div>
+<span class="ml-roadmap-activate fragment" data-fragment-index="0" aria-hidden="true"></span>
+</section>
 <section id="machine-learning-for-ammonia-emission-prediction-previous-work" class="slide level2">
 <h2>Machine learning for ammonia-emission prediction: previous work</h2>
-<div class="nh3-history-timeline" aria-label="Timeline by journal publication year, 2000 to 2024">
-  <span class="nh3-history-tick" style="--point:0%">2000</span>
-  <span class="nh3-history-tick" style="--point:12%">2007</span>
-  <span class="nh3-history-tick" style="--point:22%">2012</span>
-  <span class="nh3-history-tick" style="--point:35%">2019</span>
-  <span class="nh3-history-tick nh3-history-phd fragment" data-fragment-index="2" style="--point:48%">
-    PhD start — Nov. 2023
-  </span>
-  <span class="nh3-history-break fragment" data-fragment-index="2" aria-hidden="true">∕∕</span>
-  <span class="nh3-history-tick" style="--point:100%">2024</span>
+<div class="nh3-history-timeline" aria-label="Publication years and PhD start in chronological order">
+  <span>2001</span><span>2007</span><span>2012</span><span>2015</span><span>2019</span>
+  <span class="nh3-history-phd">PhD start — Nov. 2023</span><span>2024</span>
 </div>
-<div class="nh3-history-field">
-<div class="nh3-history-study nh3-history-early fragment" data-fragment-index="0">
-<h3>
-ML supporting empirical models
-</h3>
-<p class="nh3-history-context">
-2001–2007 · Field-applied manure
-</p>
-<p><a href="https://doi.org/10.1016/S1352-2310(01)00281-3"><span class="citation" data-cites="plochl2001neural">(Plöchl 2001)</span></a> · <a href="https://doi.org/10.1016/j.eja.2007.01.008"><span class="citation" data-cites="lim2007artificial">(Lim, Moon, and Kim 2007)</span></a></p>
-<div class="nh3-history-mlp">
-  <svg viewbox="0 0 232 55" role="img" aria-label="A neural network estimates the parameters of a saturating emission curve">
-    <g fill="none" stroke="#4c7451" stroke-width="1.6">
-      <path d="M8 12L35 17 61 27M8 12l27 26 26-11M8 40L35 17m-27 23 27-2"></path>
-      <g fill="#f7fbfc"><circle cx="8" cy="12" r="3.5"></circle><circle cx="8" cy="40" r="3.5"></circle><circle cx="35" cy="17" r="3.5"></circle><circle cx="35" cy="38" r="3.5"></circle><circle cx="61" cy="27" r="4"></circle></g>
-    </g>
-    <path d="M78 27h31m-6-5 6 5-6 5M127 5v42h99" fill="none" stroke="#6f9197" stroke-width="1.6"></path>
-    <path d="M128 46c12-24 29-34 96-37" fill="none" stroke="#216a70" stroke-width="2.5"></path>
-  </svg>
-  <span><strong>MLP → parameters</strong><br>Michaelis–Menten emission curve</span>
+
+<div class="nh3-history-root">
+  <div>Machine learning for NH₃ emissions</div>
+  <strong>Post-fertilization emissions?</strong>
 </div>
+<svg class="nh3-history-split" viewbox="0 0 1280 28" preserveaspectratio="none" aria-hidden="true">
+  <path d="M640 0V12M130 28V12H780V28"></path>
+</svg>
+<div class="nh3-history-domains">
+<div class="nh3-history-other-branch">
+<div class="nh3-history-branch-label">
+No
 </div>
-<div class="nh3-history-study nh3-history-recent fragment" data-fragment-index="2">
-<h3>
-Direct ML prediction after fertilization
-</h3>
-<p class="nh3-history-context">
-2024 · Journal issues
-</p>
-<p><a href="https://doi.org/10.1016/j.envpol.2023.122814"><span class="citation" data-cites="hurtado2024drivers">(Hurtado et al. 2024)</span></a><br> <strong>Random forest</strong> · Field measurements → emission factors and main drivers</p>
-<p><a href="https://doi.org/10.1038/s41586-024-07020-z"><span class="citation" data-cites="xu2024fertilizer">(Xu et al. 2024)</span></a><br> <strong>Several ML algorithms → random forest selected</strong><br> Seasonal emission factors → global inventory and scenarios</p>
-</div>
-</div>
-<div class="nh3-history-other fragment" data-fragment-index="1">
+<div class="nh3-history-study nh3-history-other">
 <h3>
 Other NH₃ applications
 </h3>
-<div class="nh3-history-other-grid">
-<div>
-<p><a href="https://doi.org/10.1016/j.atmosenv.2012.04.036"><span class="citation" data-cites="boniecki2012artificial">(Boniecki et al. 2012)</span></a><br> Sewage-sludge composting</p>
+<p><a href="https://doi.org/10.1016/j.atmosenv.2012.04.036"><span class="citation" data-cites="boniecki2012artificial">Boniecki et al. (2012)</span></a><br>
+Sewage-sludge composting</p>
+<p><a href="https://doi.org/10.1007/s11356-015-5075-5"><span class="citation" data-cites="stamenkovic2015modeling">Stamenković et al. (2015)</span></a><br>
+Annual national NH₃ emissions</p>
+<p><a href="https://doi.org/10.1016/j.scitotenv.2023.168885"><span class="citation" data-cites="genedy2024physics">Genedy et al. (2024)</span></a><br>
+Manure storage</p>
 </div>
-<div>
-<p><a href="https://doi.org/10.1007/s11356-015-5075-5"><span class="citation" data-cites="stamenkovic2015modeling">(Stamenković et al. 2015)</span></a><br> Annual national NH₃ emissions</p>
-</div>
-<div>
-<p><a href="https://doi.org/10.1016/j.jenvman.2019.01.066"><span class="citation" data-cites="ramanantenasoa2019meta">(Ramanantenasoa et al. 2019)</span></a><br> VOLT’AIR surrogate model</p>
 </div>
 <div>
-<p><a href="https://doi.org/10.1016/j.scitotenv.2023.168885"><span class="citation" data-cites="genedy2024physics">(Genedy et al. 2024)</span></a><br> Physics-informed deep learning · Manure storage</p>
+<div class="nh3-history-branch-label">
+Yes
+</div>
+<div class="nh3-history-experimental fragment" data-fragment-index="0">
+<div class="nh3-history-question">
+Direct prediction from experimental data?
+</div>
+<svg class="nh3-history-split" viewbox="0 0 1000 26" preserveaspectratio="none" aria-hidden="true">
+  <path d="M500 0V11M180 26V11H690V26"></path>
+</svg>
+<div class="nh3-history-methods">
+<div class="nh3-history-indirect">
+<div class="nh3-history-branch-label">
+No / indirect
+</div>
+<div class="nh3-history-study">
+<p><a href="https://doi.org/10.1016/S1352-2310(01)00281-3"><span class="citation" data-cites="plochl2001neural">Plöchl (2001)</span></a> · <a href="https://doi.org/10.1016/j.eja.2007.01.008"><span class="citation" data-cites="lim2007artificial">Lim, Moon, and Kim (2007)</span></a></p>
+<div class="nh3-history-flow">
+<span>MLP</span><b>→</b><span>Michaelis–Menten<br>parameters</span><b>→</b><span>Emission<br>curve</span>
+</div>
+</div>
+<div class="nh3-history-study">
+<p><a href="https://doi.org/10.1016/j.jenvman.2019.01.066"><span class="citation" data-cites="ramanantenasoa2019meta">Ramanantenasoa et al. (2019)</span></a></p>
+<p class="nh3-history-label">
+Mechanistic-model surrogate
+</p>
+<div class="nh3-history-flow">
+<span>ML<br>surrogate</span><b>→</b><span>VOLT’AIR<br>output</span><b>→</b><span>30-day<br>emission factor</span>
 </div>
 </div>
 </div>
-<div class="nh3-history-gaps fragment" data-fragment-index="3">
-<h3>
-Remaining gaps
-</h3>
 <div>
-<span>Mostly <strong>final cumulative emissions / emission factors</strong></span><span><strong>No direct comparison</strong> with established volatilization models</span>
+<div class="nh3-history-branch-label">
+Yes / direct
+</div>
+<div class="nh3-history-direct fragment" data-fragment-index="1">
+<div class="nh3-history-study">
+<p><a href="https://doi.org/10.1016/j.envpol.2023.122814"><span class="citation" data-cites="hurtado2024drivers">Hurtado et al. (2024)</span></a></p>
+<p><strong>Random forest</strong><br>
+Experimental field data → cumulative emissions / emission factors</p>
+</div>
+<div class="nh3-history-study">
+<p><a href="https://doi.org/10.1038/s41586-024-07020-z"><span class="citation" data-cites="xu2024fertilizer">Xu et al. (2024)</span></a></p>
+<p><strong>Several ML algorithms</strong><br>
+Emission factors → inventory / scenario analysis</p>
+</div>
+</div>
+<div class="nh3-history-outcomes">
+<div class="nh3-history-outcome fragment" data-fragment-index="1">
+<div class="nh3-history-outcome-question">
+Emission dynamics?
+</div>
+<div class="nh3-history-gap fragment" data-fragment-index="2">
+<div class="nh3-history-gap-answer">
+<b>No</b><span>Gap</span>
+</div>
+<p><strong>Direct prediction of emission trajectories</strong></p>
+</div>
+</div>
+<div class="nh3-history-outcome nh3-history-benchmark-gap fragment" data-fragment-index="3">
+<div class="nh3-history-outcome-question">
+Compared with an established ammonia-volatilization model on the same experimental data?
+</div>
+<div class="nh3-history-gap">
+<div class="nh3-history-gap-answer">
+<b>No</b><span>Gap</span>
+</div>
+<p><strong>Direct ML vs established volatilization models</strong></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 <aside class="notes">
-<p>Les années indiquées sont celles des numéros de revue. L’article de Hurtado et al.&nbsp;est disponible en ligne depuis le 27 octobre 2023 et paraît dans le numéro de janvier 2024. L’article de Xu et al.&nbsp;paraît pendant la thèse. Plöchl est l’auteur unique de l’article de 2001.</p>
-<p>Les deux lacunes concernent les études de prédiction directe sur données de terrain présentées ici. Le travail de Ramanantenasoa et al.&nbsp;apprend à reproduire les sorties de VOLT’AIR.</p>
+<p>Les années indiquées sont celles des numéros de revue. L’article de Hurtado et al.&nbsp;est disponible en ligne depuis le 27 octobre 2023 et paraît dans le numéro de janvier 2024. Celui de Xu et al.&nbsp;paraît pendant la thèse.</p>
+<p>Plöchl et Lim utilisent le MLP pour paramétrer une courbe d’émission. Le modèle de Ramanantenasoa et al.&nbsp;émule la quantité cumulée calculée par VOLT’AIR sur 30 jours. Les deux lacunes concernent les études de prédiction directe à partir des données expérimentales présentées ici.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

@@ -962,27 +962,193 @@
 .reveal .ml-intro-roadmap .nh3-prediction-heading {padding:25px 15px}
 .reveal .ml-intro-roadmap .nh3-impact-icon {display:block;margin:0 auto 12px;fill:none;stroke:#4c7451;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .reveal .ml-intro-roadmap .nh3-prediction-dynamic .nh3-impact-icon {stroke:#39798a}
-.reveal .nh3-history-timeline {position:relative;height:47px;margin:31px 34px 0;border-top:2px solid #6f9197}
-.reveal .nh3-history-tick {position:absolute;top:8px;left:var(--point);transform:translateX(-50%);white-space:nowrap;font-size:22px}
-.reveal .nh3-history-tick::before {content:"";position:absolute;left:50%;top:-13px;width:2px;height:8px;background:#6f9197}
-.reveal .nh3-history-phd {font-weight:bold;color:#216a70}
-.reveal .nh3-history-phd::before {width:4px;height:13px;top:-16px;background:#216a70}
-.reveal .nh3-history-break {position:absolute;left:54%;top:-14px;font-size:20px;color:#466771}
-.reveal .nh3-history-field {display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
-.reveal .nh3-history-study {padding:12px 17px;background:#ffffff70;border-top:4px solid #4c7451;font-size:21px;line-height:1.24}
-.reveal .nh3-history-recent {border-color:#216a70}
-.reveal .nh3-history-study h3,.reveal .nh3-history-other h3,.reveal .nh3-history-gaps h3 {margin:0;font-size:28px}
-.reveal .nh3-history-study p {margin:8px 0}
-.reveal .nh3-history-study .nh3-history-context {margin:3px 0 8px;color:#466771;font-size:19px}
-.reveal .nh3-history-mlp {display:flex;align-items:center;gap:14px;margin-top:15px}
-.reveal .nh3-history-mlp svg {width:42%;height:auto;flex:none}
-.reveal .nh3-history-other {margin-top:18px;padding:9px 16px;background:#ffffff43;border-top:2px solid #89a8ae}
-.reveal .nh3-history-other h3 {font-size:23px}
-.reveal .nh3-history-other-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:15px;font-size:18px;line-height:1.25}
-.reveal .nh3-history-other-grid p {margin:5px 0 0}
-.reveal .nh3-history-gaps {margin-top:16px;padding:12px 17px;background:#ffffff85;border-left:5px solid #000080}
-.reveal .nh3-history-gaps > div {display:grid;grid-template-columns:1fr 1.15fr;gap:24px;margin-top:7px;font-size:22px;line-height:1.2}
-.reveal section:has(.nh3-history-gaps.visible) :is(.nh3-history-field,.nh3-history-other) {opacity:.76}
+.reveal :is(.ml-roadmap-show-branches,.ml-roadmap-activate) {position:absolute}
+.reveal .ml-roadmap-available:not(:has(.ml-roadmap-show-branches.visible)) .nh3-prediction-branches {
+  opacity:0;
+  visibility:hidden;
+}
+.reveal .ml-roadmap-available:has(.ml-roadmap-activate.visible) .ml-roadmap-data,
+.reveal .ml-roadmap-literature:has(.ml-roadmap-activate.visible) .ml-roadmap-previous {
+  background:#ffff00;
+}
+.reveal .ml-roadmap-available:has(.ml-roadmap-activate.visible) .ml-roadmap-previous,
+.reveal .ml-roadmap-literature:has(.ml-roadmap-activate.visible) .ml-roadmap-data {
+  opacity:.55;
+}
+.reveal .nh3-history-timeline {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(5,1fr) 1.6fr .8fr;
+  margin:0 12px 9px;
+  color:#466771;
+  font-size:16px;
+  text-align:center;
+}
+.reveal .nh3-history-timeline::before {
+  content:"";
+  position:absolute;
+  top:4px;
+  left:6.75%;
+  right:5.4%;
+  border-top:1px solid #89a8ae;
+}
+.reveal .nh3-history-timeline span {position:relative;padding-top:10px}
+.reveal .nh3-history-timeline span::before {
+  content:"";
+  position:absolute;
+  top:1px;
+  left:50%;
+  height:7px;
+  border-left:1px solid #89a8ae;
+}
+.reveal .nh3-history-timeline .nh3-history-phd {color:#000080;font-weight:bold}
+.reveal .nh3-history-phd::before {border-color:#000080;border-width:2px}
+.reveal .nh3-history-root,
+.reveal .nh3-history-question {
+  width:fit-content;
+  margin:0 auto;
+  padding:5px 16px;
+  border:1px solid #89a8ae;
+  border-radius:6px;
+  background:#e4eff0;
+  text-align:center;
+  font-size:24px;
+  line-height:1.16;
+}
+.reveal .nh3-history-root div {font-size:20px;margin-bottom:3px}
+.reveal .nh3-history-split {display:block;width:100%;height:auto;fill:none;stroke:#000080;stroke-width:1.25}
+.reveal .nh3-history-domains {
+  display:grid;
+  grid-template-columns:20.3125% minmax(0,1fr);
+  column-gap:1.5625%;
+  align-items:start;
+}
+.reveal .nh3-history-methods {
+  display:grid;
+  grid-template-columns:36% minmax(0,1fr);
+  column-gap:2%;
+  align-items:start;
+}
+.reveal .nh3-history-branch-label {
+  display:block;
+  width:fit-content;
+  margin:0 auto 5px;
+  padding:1px 9px;
+  border:1px solid #92aab3;
+  border-radius:10px;
+  background:#eef7fa;
+  color:#000080;
+  font-size:17px;
+  line-height:1.08;
+}
+.reveal .nh3-history-study {
+  box-sizing:border-box;
+  min-width:0;
+  padding:8px 11px;
+  border:1px solid #aebfc2;
+  border-top:3px solid #6f9197;
+  border-radius:6px;
+  background:#f3f8fa;
+  font-size:19px;
+  line-height:1.2;
+}
+.reveal .nh3-history-study h3 {margin:0 0 8px;font-size:22px;font-weight:bold}
+.reveal .nh3-history-study p {margin:0;line-height:1.2}
+.reveal .nh3-history-study p + p {margin-top:5px}
+.reveal .nh3-history-study a {font-weight:bold}
+.reveal .nh3-history-other p + p {margin-top:11px}
+.reveal .nh3-history-other,
+.reveal .nh3-history-indirect,
+.reveal .nh3-history-direct {transition:opacity .25s}
+.reveal .nh3-history-indirect .nh3-history-study {border-top-color:#6e6797;background:#f1eef7}
+.reveal .nh3-history-indirect .nh3-history-study + .nh3-history-study {margin-top:8px}
+.reveal .nh3-history-study .nh3-history-label {font-size:17px;color:#565273}
+.reveal .nh3-history-flow {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  margin-top:7px;
+  text-align:center;
+  font-size:18px;
+}
+.reveal .nh3-history-flow b {color:#000080;font-weight:normal}
+.reveal .nh3-history-direct,
+.reveal .nh3-history-outcomes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.reveal .nh3-history-direct .nh3-history-study {border-top-color:#216a70;background:#e8f4f3}
+.reveal .nh3-history-outcomes {position:relative}
+.reveal .nh3-history-outcomes:has(.nh3-history-outcome.visible)::before,
+.reveal .nh3-history-outcomes:has(.nh3-history-benchmark-gap.visible)::after {
+  content:"";
+  position:absolute;
+  top:0;
+  width:calc(25% - 2.5px);
+  height:8px;
+  border-bottom:1px solid #000080;
+}
+.reveal .nh3-history-outcomes:has(.nh3-history-outcome.visible)::before {
+  right:50%;
+  border-right:1px solid #000080;
+}
+.reveal .nh3-history-outcomes:has(.nh3-history-benchmark-gap.visible)::after {left:50%}
+.reveal .nh3-history-outcome {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  text-align:center;
+}
+.reveal .nh3-history-outcome::before {
+  content:"";
+  align-self:center;
+  width:1px;
+  height:20px;
+  background:linear-gradient(transparent 8px,#000080 8px);
+}
+.reveal .nh3-history-outcome-question {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  min-height:78px;
+  padding:4px 8px;
+  border:1px solid #89a8ae;
+  border-radius:6px;
+  background:#e4eff0;
+  font-size:20px;
+  line-height:1.05;
+}
+.reveal .nh3-history-gap {
+  position:relative;
+  box-sizing:border-box;
+  min-height:92px;
+  margin-top:10px;
+  padding:6px 12px 9px;
+  border:1px solid #c7b569;
+  border-left:4px solid #000080;
+  border-radius:5px;
+  background:#fff3c9;
+  text-align:left;
+  font-size:22px;
+  line-height:1.15;
+}
+.reveal .nh3-history-gap::before {
+  content:"";
+  position:absolute;
+  top:-11px;
+  left:50%;
+  height:10px;
+  border-left:1.25px solid #000080;
+}
+.reveal .nh3-history-gap p {margin:0;line-height:1.15}
+.reveal .nh3-history-gap-answer {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:4px;
+  color:#000080;
+  font-size:17px;
+}
+.reveal .nh3-history-domains:has(.nh3-history-experimental.visible) .nh3-history-other {opacity:.33}
+.reveal .nh3-history-methods:has(.nh3-history-direct.visible) .nh3-history-indirect .nh3-history-study {opacity:.65}
+.reveal .nh3-history-methods:has(.nh3-history-benchmark-gap.visible) .nh3-history-direct.visible {opacity:.78}
 .reveal .nh3-rq-definitions {position:absolute}
 .reveal .nh3-rq-states {display:grid}
 .reveal .nh3-rq-state {grid-area:1/1;display:grid;grid-template-rows:216px auto;min-width:0}
