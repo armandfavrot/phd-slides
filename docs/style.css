@@ -503,13 +503,31 @@
 .reveal .timestep-sensitivity h3 {margin:0 0 3px;font-size:24px;text-align:center}
 .reveal .timestep-sensitivity svg {display:block;flex:1;min-height:0;width:min(100%,488px);margin:0 auto}
 .reveal .static-roadmap .node:not(.n1),
-.reveal .dynamic-roadmap .node:not(.n2),
+.reveal .dynamic-roadmap:not(:has(.chapter-one-recap.visible)) .node:not(.n1),
+.reveal .dynamic-roadmap:has(.chapter-one-recap.visible) .node:not(.n2),
 .reveal .transfer-roadmap .node:not(.n3),
 .reveal .physics-roadmap .node:not(.n4) { opacity:.55; }
 .reveal .static-roadmap .n1,
-.reveal .dynamic-roadmap .n2,
+.reveal .dynamic-roadmap:not(:has(.chapter-one-recap.visible)) .n1,
+.reveal .dynamic-roadmap:has(.chapter-one-recap.visible) .n2,
 .reveal .physics-roadmap .n4 { outline:2px solid #216a70; }
 .reveal .transfer-roadmap .n3 { outline:2px solid #bd6d3f; }
+.reveal .dynamic-roadmap:not(:has(.chapter-one-recap.visible)) > h2 {visibility:hidden}
+.reveal .chapter-one-recap {
+  position:absolute;
+  inset:540px 0 32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  color:#243a43;
+  font-size:32px;
+  text-align:center;
+  transition:none;
+}
+.reveal .chapter-one-recap p {margin:0;max-width:560px;text-wrap:balance}
+.reveal .chapter-one-recap strong {white-space:nowrap}
+.reveal .chapter-one-recap strong span {color:#287747}
 .reveal section.static-protocol-slide .flow { margin:24px 0 16px; align-items:stretch; }
 .reveal section.static-protocol-slide:not(.foundation-models-slide) .flow { min-height:0; margin-bottom:24px; }
 .reveal .static-protocol-slide .flow .box { padding:18px 14px; font-size:22px; }
@@ -1360,7 +1378,8 @@
 .reveal .nh3-intro-chapter-boxes .nh3-chapter-label small {line-height:1.2}
 .reveal .nh3-intro-chapter-boxes .branch {background:rgba(255,255,255,.5);border-color:#216a70}
 .reveal .nh3-intro-chapter-boxes.static-roadmap .n1,
-.reveal .nh3-intro-chapter-boxes.dynamic-roadmap .n2,
+.reveal .nh3-intro-chapter-boxes.dynamic-roadmap:not(:has(.chapter-one-recap.visible)) .n1,
+.reveal .nh3-intro-chapter-boxes.dynamic-roadmap:has(.chapter-one-recap.visible) .n2,
 .reveal .nh3-intro-chapter-boxes.transfer-roadmap .n3,
 .reveal .nh3-intro-chapter-boxes.physics-roadmap .n4 {background:#fff260}
 .reveal .nh3-intro-chapter-boxes.transfer-roadmap .n3 {outline-color:#216a70}
@@ -1628,8 +1647,26 @@
 
 /* Closing synthesis */
 .reveal .main-conclusions {
+  position:relative;
   display:grid;
   gap:12px;
+}
+.reveal .main-conclusions .main-conclusions-article {
+  position:absolute;
+  grid-column:1 / 2;
+  inset:0;
+  display:grid;
+  place-items:center;
+  transition:none;
+}
+.reveal .main-conclusions-article img {
+  width:auto;
+  height:225px;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  border-radius:8px;
+  overflow:hidden;
 }
 .reveal .main-conclusions-row {
   display:grid;
