@@ -204,19 +204,45 @@ PhD defence
 <h2>Where do ammonia emissions come from?</h2>
 <p><strong>Worldwide</strong> · <strong>70–80%</strong> anthropogenic · <strong>20–30%</strong> natural <a href="https://doi.org/10.1002/2015GB005106"><span class="citation" data-cites="paulot2015global">(Paulot et al. 2015)</span></a></p>
 <div class="fragment nh3-source-chart">
-<p><span class="nh3-source-chart-title">Anthropogenic emissions by source · EU-27, 2005–2023 <a href="https://www.eea.europa.eu/en/datahub/datahubitem-view/dcc8cc36-e670-4b05-87c4-b29385e23d85?activeAccordion=1092494"><span class="citation" data-cites="EEA2026_innventories_data">(EEA 2026)</span></a></span></p>
+<p><span class="nh3-source-chart-title">Anthropogenic emissions by source · EU-27, 2023 <a href="https://www.eea.europa.eu/en/datahub/datahubitem-view/dcc8cc36-e670-4b05-87c4-b29385e23d85?activeAccordion=1092494"><span class="citation" data-cites="EEA2026_innventories_data">(EEA 2026)</span></a></span></p>
+<div class="nh3-source-breakdown">
+<div class="nh3-source-donut">
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_files/figure-revealjs/nh3-emission-sources-1.svg" style="width:100.0%"></p>
+<p><img data-src="slides_files/figure-revealjs/nh3-emission-sources-1.svg" style="width:100.0%" alt="EU-27 ammonia emission shares in 2023. The green and orange sectors represent emissions from fertilization."></p>
 </figure>
+</div>
+</div>
+</div>
+<div class="nh3-source-total">
+<strong>43.7%</strong><span>Fertilization</span>
+</div>
+</div>
+<div class="nh3-source-legend" aria-label="Share of total 2023 anthropogenic ammonia emissions">
+<div class="nh3-source-fertilization" aria-label="Fertilization sources">
+<div>
+<span class="nh3-source-swatch" style="background:#1B9E77" aria-hidden="true"></span><span>Inorganic N fertilizers</span><strong>20.7%</strong>
+</div>
+<div>
+<span class="nh3-source-swatch" style="background:#D95F02" aria-hidden="true"></span><span>Manure applied to soil</span><strong>23.0%</strong>
+</div>
+</div>
+<div>
+<span class="nh3-source-swatch" style="background:#7570B3" aria-hidden="true"></span><span>Manure management</span><strong>39.7%</strong>
+</div>
+<div>
+<span class="nh3-source-swatch" style="background:#E6AB02" aria-hidden="true"></span><span>Urine and dung from grazing</span><strong>6.9%</strong>
+</div>
+<div>
+<span class="nh3-source-swatch" style="background:#E7298A" aria-hidden="true"></span><span>Other</span><strong>9.7%</strong>
 </div>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>Les pourcentages du haut sont des ordres de grandeur mondiaux. La figure du bas présente l’inventaire européen repris dans la figure 2 de l’introduction du manuscrit. La catégorie « Other » regroupe les autres catégories de la figure, dont les autres fertilisants organiques et les boues d’épuration. Les postes naturels (secteur 11) sont exclus.</p>
+<p>Les pourcentages du haut sont des ordres de grandeur mondiaux. Le graphique présente les parts de l’inventaire anthropique de l’UE-27 en 2023. La part mise en évidence regroupe les engrais azotés inorganiques et les effluents d’élevage épandus. La catégorie « Other » regroupe les autres catégories de la figure, dont les autres fertilisants organiques et les boues d’épuration. Les postes naturels (secteur 11) sont exclus.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -291,7 +317,7 @@ From total losses to emission dynamics
         <h3>Total emissions</h3>
         <p>Final cumulative NH₃ loss</p>
       </div>
-      <ul class="nh3-prediction-uses fragment" data-fragment-index="2">
+      <ul class="nh3-prediction-uses fragment" data-fragment-index="3">
         <li>
           <svg viewbox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l5 5v21H8zm11 0v6h5M12 14h8m-8 5h8m-8 5h6"></path></svg>
           <span>Emission inventories</span>
@@ -306,7 +332,7 @@ From total losses to emission dynamics
         </li>
       </ul>
     </div>
-    <div>
+    <div class="nh3-prediction-dynamics-branch">
       <div class="fragment" data-fragment-index="1">
         <svg class="nh3-impacts-link" viewbox="0 0 640 64" preserveaspectratio="none" aria-hidden="true">
           <path d="M0 0V20H320V60m-6-6 6 6 6-6"></path>
@@ -316,7 +342,8 @@ From total losses to emission dynamics
           <p>NH₃ trajectories as inputs to dynamic models</p>
         </div>
       </div>
-      <ul class="nh3-prediction-uses nh3-prediction-dynamic fragment" data-fragment-index="3">
+      <img class="nh3-prediction-example fragment fade-in-then-out" data-fragment-index="2" src="assets/nh3-emission-trajectory-1150.svg" alt="Nine observed cumulative ammonia-emission measurements connected in chronological order">
+      <ul class="nh3-prediction-uses nh3-prediction-dynamic fragment" data-fragment-index="4">
         <li>
           <svg viewbox="0 0 32 32" aria-hidden="true"><path d="M3 19h26M16 19V8m0 7c-6 0-9-4-9-8 5 0 9 4 9 8Zm0-3c0-5 4-8 9-8 0 5-4 8-9 8Zm0 7v9m0-6-5 4m5-3 5 4"></path></svg>
           <span><strong>Crop and nitrogen-cycle models</strong><br><small>Syst’N<sup class="nh3-model-trademark">®</sup> · STICS · CERES-EGC · soil–crop N dynamics</small></span>
@@ -329,7 +356,7 @@ From total losses to emission dynamics
     </div>
   </div>
 </div>
-<div class="nh3-prediction-references fragment" data-fragment-index="3">
+<div class="nh3-prediction-references fragment" data-fragment-index="4">
 <p>Syst’N<sup class="nh3-model-trademark">®</sup> <a href="https://doi.org/10.17180/e8c4-c438"><span class="citation" data-cites="parnaudeau2012outil">(Parnaudeau, Reau, and Dubrulle 2012)</span></a> · STICS <a href="https://doi.org/10.1016/S1161-0301(02)00110-7"><span class="citation" data-cites="brisson2003overview">(Brisson et al. 2003)</span></a> · CERES-EGC Gabrielle et al. <span class="citation" data-cites="gabrielle1995analysis">(1995)</span><br>
 ORCHIDEE NH₃ <a href="https://doi.org/10.5194/gmd-16-1053-2023"><span class="citation" data-cites="beaudor2023global">(Beaudor et al. 2023)</span></a> · Atmospheric chemistry <a href="https://doi.org/10.5194/acp-25-2017-2025"><span class="citation" data-cites="beaudor2025evaluating">(Beaudor et al. 2025)</span></a></p>
 </div>
@@ -401,7 +428,7 @@ ORCHIDEE NH₃ <a href="https://doi.org/10.5194/gmd-16-1053-2023"><span class="c
       <div>
         <h3>Alternative / enclosure-based</h3>
         <div class="nh3-challenge-photo">
-          <img src="figures/other/wind_tunnel.png" alt="Wind tunnel used to measure ammonia emissions">
+          <img class="nh3-challenge-wind-tunnels" src="figures/other/wind_tunnel_2.jpg" alt="Wind tunnels used to measure ammonia emissions">
           <span class="nh3-method-label fragment" data-fragment-index="3">Alternative methods</span>
         </div>
         <p>Wind tunnels · Dynamic chambers<br>Calibrated passive sampling (CPS) · Static chambers</p>
@@ -489,7 +516,7 @@ Process-inspired structure + empirical calibration
     </marker>
   </defs>
   <g fill="#e4eff0" stroke="#216a70" stroke-width="1.5">
-    <rect x="4" y="62" width="78" height="34" rx="2"></rect>
+    <rect x="4" y="58" width="78" height="42" rx="2"></rect>
     <rect x="156" y="8" width="81" height="34" rx="2"></rect>
     <rect x="156" y="108" width="81" height="34" rx="2"></rect>
     <rect x="309" y="8" width="87" height="134" rx="2"></rect>
@@ -504,7 +531,7 @@ Process-inspired structure + empirical calibration
     <path d="M196.5 142V159"></path>
   </g>
   <g text-anchor="middle" font-size="21">
-    <text x="43" y="85">Applied</text>
+    <text x="43" y="76" font-size="17">Applied<tspan x="43" dy="15">TAN</tspan></text>
     <text x="196.5" y="31">Fast</text>
     <text x="196.5" y="131">Slow</text>
     <text x="352" y="81">Emitted</text>
@@ -922,30 +949,45 @@ Recorded once for the experimental plot
 </p>
 <dl class="fragment" data-fragment-index="5">
 <dt>
+<svg viewbox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 6v5m5-5v7m5-7v5"></path>
+</svg>
 Measurement
 </dt>
 <dd>
 Measurement method
 </dd>
 <dt>
+<svg viewbox="0 0 24 24" aria-hidden="true">
+<path d="M3 5h18M3 11l4 2 5-2 5 2 4-2M3 18h18"></path>
+</svg>
 Soil
 </dt>
 <dd>
 Clay, silt and sand content · organic carbon · water content · pH · bulk density · tillage
 </dd>
 <dt>
+<svg viewbox="0 0 24 24" aria-hidden="true">
+<path d="M12 3v12m-5-5 5 5 5-5M3 20h18"></path>
+</svg>
 <span class="alfam-application-word">Application</span>
 </dt>
 <dd>
 <span class="alfam-application-word">Method</span> · incorporation (yes/no), time and depth class · application rate · total ammoniacal nitrogen (TAN) applied
 </dd>
 <dt>
+<svg viewbox="0 0 24 24" aria-hidden="true">
+<path d="M12 3c-2.5 3.9-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7.1-6-11Z"></path>
+</svg>
 Fertilizer
 </dt>
 <dd>
 Origin · pH · dry matter · first and second treatments (e.g.&nbsp;acidification, separation, anaerobic digestion)
 </dd>
 <dt>
+<svg viewbox="0 0 24 24" aria-hidden="true">
+<path d="M12 21v-8m0 4c-5 0-8-3-8-7 5 0 8 3 8 7Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8Z"></path>
+</svg>
 Crop
 </dt>
 <dd>
@@ -962,12 +1004,18 @@ Recorded repeatedly within a plot
 </p>
 <dl class="fragment" data-fragment-index="6">
 <dt>
+<svg viewbox="0 0 24 24" aria-hidden="true">
+<path d="M9 10a3.5 3.5 0 1 1 5-4M7 18a3 3 0 0 1 0-6h2a5 5 0 0 1 9.5 1h.5a2.5 2.5 0 0 1 0 5H7Z"></path>
+</svg>
 Weather
 </dt>
 <dd>
 Air temperature<br>Wind speed<br>Precipitation
 </dd>
 <dt>
+<svg viewbox="0 0 24 24" aria-hidden="true">
+<path d="M3 20h18M12 16V4m-3 3 3-3 3 3M5 15l2-4m12 4-2-4"></path>
+</svg>
 Emissions
 </dt>
 <dd>
@@ -1023,6 +1071,10 @@ NH₃ loss during the interval
 </div>
 <div class="alfam-view detair-spy fragment" data-fragment-index="16">
   <img class="detair-spy-source" src="assets/caract_air.png" alt="CaractAir experimental setup including the thermostatic incubator and volatilization chambers">
+  <div class="detair-spy-caption">
+    <strong>Caract’Air</strong>
+    <span class="detair-spy-citation">(Génermont et al., 2021)</span>
+  </div>
   <div class="detair-spy-crop">
     <img class="detair-spy-preview" src="assets/caract_air.png" alt="Close-up of the front-right volatilization chamber in the incubator">
   </div>
@@ -1402,6 +1454,9 @@ Compared with an established ammonia-volatilization model on the same experiment
 <section id="standard-ml-improves-final-emission-predictions" class="slide level2 standard-ml-results">
 <h2>Standard ML improves final-emission predictions</h2>
 <img class="chart" src="assets/standard-ml-cv.svg" alt="Boxplots of 10 cross-validation MAEs each for ALFAM2, Lasso, Random forest, and Gradient boosting.">
+<p class="standard-ml-measurement-note fragment" data-fragment-index="0">
+Indicative MAE associated with<br>measurement error ≈ <strong>3.85 kg N–NH₃ ha⁻¹</strong>
+</p>
 <div class="takeaway">
 Random forest and gradient boosting reduce mean MAE by 23% and 20%, respectively, compared with ALFAM2.
 </div>
@@ -1449,7 +1504,7 @@ Random forest and gradient boosting reduce mean MAE by 23% and 20%, respectively
   <div class="node branch n3"><span class="nh3-chapter-label"><span>03 · Transfer learning</span><small>Scarce target data</small></span></div>
   <div class="node branch n4"><span class="nh3-chapter-label"><span>04 · Physical constraints</span><small>Realistic behaviour</small></span></div>
 </div>
-<div class="chapter-one-recap fragment fade-out" data-fragment-index="0">
+<div class="chapter-recap fragment fade-out" data-fragment-index="0">
   <p>Can machine learning improve the prediction of final cumulative emissions?</p>
   <strong><span aria-hidden="true">✓</span> Yes</strong>
 </div>
@@ -2115,6 +2170,10 @@ With data augmentation
   <div class="node branch n3"><span class="nh3-chapter-label"><span>03 · Transfer learning</span><small>Scarce target data</small></span></div>
   <div class="node branch n4"><span class="nh3-chapter-label"><span>04 · Physical constraints</span><small>Realistic behaviour</small></span></div>
 </div>
+<div class="chapter-recap fragment fade-out" data-fragment-index="0">
+  <p>Can modelling the full emission dynamics improve final cumulative predictions?</p>
+  <strong><span aria-hidden="true">✓</span> Yes</strong>
+</div>
 </section>
 <section id="transfer-data-scarcity" class="slide level2 nh3-transfer-question">
 <h2>Can the developed models be transferred to conditions with limited data?</h2>
@@ -2193,7 +2252,7 @@ With data augmentation
     <div class="transfer-design-cases">
       <div>
         <span class="transfer-design-symbols" aria-hidden="true">∅</span>
-        <span><strong>0</strong> target reference trials</span>
+        <span><strong>0</strong> target trials</span>
       </div>
       <div class="transfer-design-micromet">
         <span class="transfer-design-symbols transfer-design-dots" aria-hidden="true">● ● ●</span>
@@ -2349,15 +2408,6 @@ With data augmentation
   <div class="transfer-benchmark-panel fragment" data-fragment-index="0">
     <h3>Benchmark models</h3>
     <div class="transfer-benchmark-model">
-      <h4>Constant model</h4>
-      <p>Prediction = mean emission over the <i>p</i> target reference trials</p>
-      <div class="transfer-benchmark-flow">
-        <span class="transfer-benchmark-trials"><span aria-hidden="true">● ● ● ●</span> <i>p</i> trials</span>
-        <span class="transfer-benchmark-arrow" aria-hidden="true">→</span>
-        <strong>Mean emission</strong>
-      </div>
-    </div>
-    <div class="transfer-benchmark-model">
       <h4>Target-only neural network</h4>
       <p>Neural network trained only on the <i>p</i> target reference trials</p>
       <div class="transfer-benchmark-flow">
@@ -2366,6 +2416,15 @@ With data augmentation
         <strong>Neural network</strong>
         <span class="transfer-benchmark-arrow" aria-hidden="true">→</span>
         <span>Predictions</span>
+      </div>
+    </div>
+    <div class="transfer-benchmark-model">
+      <h4>Constant model</h4>
+      <p>Prediction = mean emission over the <i>p</i> target reference trials</p>
+      <div class="transfer-benchmark-flow">
+        <span class="transfer-benchmark-trials"><span aria-hidden="true">● ● ● ●</span> <i>p</i> trials</span>
+        <span class="transfer-benchmark-arrow" aria-hidden="true">→</span>
+        <strong>Mean emission</strong>
       </div>
     </div>
   </div>
@@ -2666,6 +2725,10 @@ With data augmentation
   <div class="node branch n3"><span class="nh3-chapter-label"><span>03 · Transfer learning</span><small>Scarce target data</small></span></div>
   <div class="node branch n4"><span class="nh3-chapter-label"><span>04 · Physical constraints</span><small>Realistic behaviour</small></span></div>
 </div>
+<div class="chapter-recap fragment fade-out" data-fragment-index="0">
+  <p>Can the developed models be transferred to conditions with limited data?</p>
+  <strong class="chapter-recap-open-answer">Needs further work</strong>
+</div>
 <aside class="notes">
 <p>Durée cible : 0:10 · cumul 30:47.</p>
 <p>Revenir à la seconde branche issue du modèle dynamique : la cohérence physique des trajectoires.</p>
@@ -2890,6 +2953,20 @@ fraction of applied TAN remaining at time <span class="math inline">\(t\)</span>
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="chapter-4-recap" class="slide level2 chapter-roadmap physics-roadmap nh3-intro-chapter-boxes">
+<h2></h2>
+<div class="roadmap full-roadmap">
+  <div class="node n1"><span class="nh3-chapter-label"><span>01 · Static ML</span><small>Final emissions</small></span></div>
+  <div class="a1" aria-hidden="true"><span>↗</span></div>
+  <div class="node n2"><span class="nh3-chapter-label"><span>02 · Dynamic ML</span><small>Emission trajectories</small></span></div>
+  <div class="a2">↗<br>↘</div>
+  <div class="node branch n3"><span class="nh3-chapter-label"><span>03 · Transfer learning</span><small>Scarce target data</small></span></div>
+  <div class="node branch n4"><span class="nh3-chapter-label"><span>04 · Physical constraints</span><small>Realistic behaviour</small></span></div>
+</div>
+<div class="chapter-recap">
+  <p>How can dynamic machine learning models better respect the physical behaviour of ammonia emissions?</p>
+</div>
 </section>
 <section id="main-conclusions" class="slide level2">
 <h2>Main conclusions</h2>
@@ -3213,13 +3290,13 @@ Zhan, Xiaoying, Chuan Chen, Qihui Wang, Feng Zhou, Kentaro Hayashi, Xiaotang Ju,
     <p>David Makowski · Sophie Génermont · Céline Décuq</p>
   </div>
   <div class="acknowledgements-card">
-    <h3>Thesis committee</h3>
-    <p>Hayat Benkhelifa · Nicolas Guilpart · Andreas Pacholski</p>
-  </div>
-  <div class="acknowledgements-card">
     <h3>Collaboration</h3>
     <p>Vincent Guigue <span class="acknowledgements-context">— Neural networks</span> &nbsp;·&nbsp;
       Sasha Hafner <span class="acknowledgements-context">— ALFAM2 database and scientific exchanges</span></p>
+  </div>
+  <div class="acknowledgements-card">
+    <h3>Thesis committee</h3>
+    <p>Hayat Benkhelifa · Nicolas Guilpart · Andreas Pacholski</p>
   </div>
   <div class="acknowledgements-card">
     <h3>Funding</h3>
@@ -3543,6 +3620,31 @@ Zhan, Xiaoying, Chuan Chen, Qihui Wang, Feng Zhou, Kentaro Hayashi, Xiaotang Ju,
         }
       });
     });
+    </script>
+    <script>
+    (() => {
+      const reveal = document.querySelector('.reveal');
+      if (!reveal || reveal.querySelector('#presentation-cursor')) return;
+
+      const dot = document.createElement('div');
+      dot.id = 'presentation-cursor';
+      dot.setAttribute('aria-hidden', 'true');
+      reveal.append(dot);
+
+      const showCursor = (event) => {
+        if (event.pointerType !== 'mouse') return;
+        dot.style.left = `${event.clientX}px`;
+        dot.style.top = `${event.clientY}px`;
+        reveal.classList.add('presentation-cursor-active');
+      };
+      const hideCursor = () => reveal.classList.remove('presentation-cursor-active');
+
+      reveal.addEventListener('pointerenter', showCursor);
+      reveal.addEventListener('pointermove', showCursor);
+      reveal.addEventListener('pointerleave', hideCursor);
+      window.addEventListener('blur', hideCursor);
+      document.addEventListener('fullscreenchange', hideCursor);
+    })();
     </script>
     
     <script>

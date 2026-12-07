@@ -52,6 +52,7 @@
 </g>
 </g>
 </defs>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(28.942871%, 40.643311%, 46.903992%)" stroke-opacity="1" stroke-dasharray="0.69739 1.99255" stroke-miterlimit="10" d="M -48.190858 127.558734 L 286.304153 127.558734 " transform="matrix(0.997469, 0, 0, -0.997469, 56.635298, 209.579645)"/>
 <path fill-rule="nonzero" fill="rgb(86.274719%, 91.372681%, 95.292664%)" fill-opacity="1" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(28.942871%, 40.643311%, 46.903992%)" stroke-opacity="1" stroke-miterlimit="10" d="M 17.275612 9.921161 L -17.27668 9.921161 C -19.477563 9.921161 -21.259416 8.135391 -21.259416 5.934509 L -21.259416 -5.935376 C -21.259416 -8.136259 -19.477563 -9.922029 -17.27668 -9.922029 L 17.275612 -9.922029 C 19.476495 -9.922029 21.258348 -8.136259 21.258348 -5.935376 L 21.258348 5.934509 C 21.258348 8.135391 19.476495 9.921161 17.275612 9.921161 Z M 17.275612 9.921161 " transform="matrix(0.997469, 0, 0, -0.997469, 56.635298, 209.579645)"/>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 <use xlink:href="#glyph-0-0" x="44.570909" y="210.137231"/>

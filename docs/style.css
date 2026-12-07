@@ -1,4 +1,20 @@
 .reveal h2 { border-bottom: 2px solid #216a70; padding-bottom: 15px; margin-bottom: 30px; }
+.reveal.presentation-cursor-active,
+.reveal.presentation-cursor-active * { cursor:none !important; }
+.reveal > #presentation-cursor {
+  display:none;
+  position:fixed;
+  z-index:99999;
+  width:14px;
+  height:14px;
+  box-sizing:border-box;
+  border:1px solid white;
+  border-radius:50%;
+  background:#e00000;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+}
+.reveal.presentation-cursor-active > #presentation-cursor { display:block; }
 .reveal p { line-height: 1.3; }
 .reveal .kicker { font: 18px sans-serif; text-transform: uppercase; letter-spacing: .14em; color: #216a70; margin-bottom: 15px; }
 .reveal .lead { font-size: 1.28em; line-height: 1.32; max-width: 1000px; }
@@ -502,18 +518,9 @@
 }
 .reveal .timestep-sensitivity h3 {margin:0 0 3px;font-size:24px;text-align:center}
 .reveal .timestep-sensitivity svg {display:block;flex:1;min-height:0;width:min(100%,488px);margin:0 auto}
-.reveal .static-roadmap .node:not(.n1),
-.reveal .dynamic-roadmap:not(:has(.chapter-one-recap.visible)) .node:not(.n1),
-.reveal .dynamic-roadmap:has(.chapter-one-recap.visible) .node:not(.n2),
-.reveal .transfer-roadmap .node:not(.n3),
-.reveal .physics-roadmap .node:not(.n4) { opacity:.55; }
-.reveal .static-roadmap .n1,
-.reveal .dynamic-roadmap:not(:has(.chapter-one-recap.visible)) .n1,
-.reveal .dynamic-roadmap:has(.chapter-one-recap.visible) .n2,
-.reveal .physics-roadmap .n4 { outline:2px solid #216a70; }
-.reveal .transfer-roadmap .n3 { outline:2px solid #bd6d3f; }
-.reveal .dynamic-roadmap:not(:has(.chapter-one-recap.visible)) > h2 {visibility:hidden}
-.reveal .chapter-one-recap {
+.reveal .chapter-roadmap:has(.chapter-recap.fade-out:not(.visible)) > h2 {visibility:hidden}
+.reveal .chapter-roadmap > h2:empty {display:none}
+.reveal .chapter-recap {
   position:absolute;
   inset:540px 0 32px;
   display:flex;
@@ -525,9 +532,11 @@
   text-align:center;
   transition:none;
 }
-.reveal .chapter-one-recap p {margin:0;max-width:560px;text-wrap:balance}
-.reveal .chapter-one-recap strong {white-space:nowrap}
-.reveal .chapter-one-recap strong span {color:#287747}
+.reveal .chapter-recap p {margin:0;max-width:560px;text-wrap:balance}
+.reveal .chapter-recap:not(:has(strong)) p {max-width:780px}
+.reveal .chapter-recap strong {white-space:nowrap}
+.reveal .chapter-recap strong span {color:#287747}
+.reveal .chapter-recap-open-answer {color:#7c481b}
 .reveal section.static-protocol-slide .flow { margin:24px 0 16px; align-items:stretch; }
 .reveal section.static-protocol-slide:not(.foundation-models-slide) .flow { min-height:0; margin-bottom:24px; }
 .reveal .static-protocol-slide .flow .box { padding:18px 14px; font-size:22px; }
@@ -731,9 +740,9 @@
 .reveal .cover .defence-cover-mosaic img {display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:cover}
 .reveal .cover .defence-cover-mosaic .cover-seedling {object-position:left center}
 .reveal .cover .defence-cover-mosaic .cover-measurements {object-position:left center}
-/* The cover crop hides the credit at the edge of the source photo. */
-.reveal .cover .defence-cover-mosaic::after {
-  content:"© INRAE";
+/* Photo credits stay anchored to the displayed crop. */
+.reveal :where(.cover .defence-cover-mosaic,.nh3-challenge-photo,.detair-spy)::after {
+  content:"© EcoSys";
   position:absolute;
   right:8px;
   bottom:8px;
@@ -848,9 +857,20 @@
 .reveal .alfam-history a:hover .alfam-history-bar,
 .reveal .alfam-history a:focus-visible .alfam-history-bar {background:#174a4e}
 .reveal .alfam-levels {display:grid;grid-template-columns:1.8fr 1fr;gap:42px;margin-top:32px}
-.reveal .alfam-levels > div {border-top:3px solid #216a70;padding:16px 18px;background:#ffffff70;font-size:23px}
-.reveal .alfam-levels dl {display:grid;grid-template-columns:auto 1fr;gap:15px 18px;margin:25px 0 0}
-.reveal .alfam-levels dd {margin:0}
+.reveal .alfam-levels > div {box-sizing:border-box;min-height:435px;border-top:3px solid #216a70;padding:16px 18px;background:#ffffff70;font-size:23px}
+.reveal .alfam-levels dl {display:grid;grid-template-columns:auto 1fr;gap:18px 12px;margin:25px 0 0}
+.reveal .alfam-levels dt {display:flex;align-items:center;align-self:start;gap:7px}
+.reveal .alfam-levels dt svg {
+  flex:none;
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:#216a70;
+  stroke-width:1.55;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.reveal .alfam-levels dd {margin:0;font-size:20px}
 .reveal .alfam-application-emphasis {position:absolute}
 .reveal .alfam-levels:has(.alfam-application-emphasis.visible) .alfam-application-word {
   background:#ffff00;
@@ -948,6 +968,29 @@
   left:var(--detair-source-left);
   height:416px;
   width:auto;
+  clip-path:inset(0 0 calc(46 * var(--detair-image-scale)) 0);
+}
+.reveal .detair-spy-caption {
+  position:absolute;
+  top:calc(var(--detair-source-top) + 640 * var(--detair-image-scale) + 12px);
+  left:var(--detair-source-left);
+  width:calc(954 * var(--detair-image-scale));
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  color:#243a43;
+  font-size:28px;
+  line-height:1.15;
+}
+.reveal .detair-spy-citation {font:14px/1.2 sans-serif}
+.reveal .detair-spy::after {
+  top:calc(var(--detair-source-top) + 416px - 8px);
+  left:calc(var(--detair-source-left) + 954 * var(--detair-image-scale) - 8px);
+  right:auto;
+  bottom:auto;
+  transform:translate(-100%,-100%);
+  font-size:14px;
+  white-space:nowrap;
 }
 .reveal .detair-spy-crop {
   position:absolute;
@@ -1023,7 +1066,49 @@
 .reveal .nitrogen-drivers p {margin:0 0 16px}
 .reveal .nitrogen-mechanism {font-size:25px}
 .reveal .nh3-source-chart-title {display:block;padding-top:25px;font-size:30px}
-.reveal .nh3-source-chart figure img {display:block;margin-inline:auto}
+.reveal .nh3-source-breakdown {
+  display:grid;
+  grid-template-columns:470px 465px;
+  gap:44px;
+  align-items:center;
+  justify-content:center;
+}
+.reveal .nh3-source-donut {position:relative}
+.reveal .nh3-source-donut :is(figure,p,img) {margin:0}
+.reveal .nh3-source-donut img {display:block;width:100%;max-width:none;max-height:none}
+.reveal .nh3-source-total {
+  position:absolute;
+  inset:0;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  color:#175369;
+  font-size:25px;
+  line-height:1.13;
+}
+.reveal .nh3-source-total strong {font-size:54px}
+.reveal .nh3-source-legend {
+  display:grid;
+  gap:10px;
+  font-size:24px;
+}
+.reveal .nh3-source-legend > div:not(.nh3-source-fertilization),
+.reveal .nh3-source-fertilization > div {
+  display:grid;
+  grid-template-columns:16px minmax(0,1fr) auto;
+  gap:12px;
+  align-items:center;
+  padding:6px 12px;
+}
+.reveal .nh3-source-fertilization {
+  padding:6px 0;
+  border-left:3px solid #175369;
+  border-radius:4px;
+  background:#e4eff0;
+  font-weight:bold;
+}
+.reveal .nh3-source-legend > div:not(.nh3-source-fertilization) {border-left:3px solid transparent}
+.reveal .nh3-source-swatch {width:16px;height:16px;border-radius:3px}
 .reveal .nh3-impacts {margin-top:25px}
 .reveal .nh3-impacts-source {width:max-content;margin:auto;padding:12px 32px;border:2px solid #216a70;background:#e4eff0;font-weight:bold}
 .reveal .nh3-impacts-branches {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1044,6 +1129,17 @@
 .reveal .nh3-prediction-heading.nh3-prediction-dynamic {border-color:#39798a}
 .reveal .nh3-prediction-heading h3 {margin:0 0 4px;font-size:30px}
 .reveal .nh3-prediction-heading p {margin:0;font-size:23px}
+.reveal .nh3-prediction-dynamics-branch {position:relative}
+.reveal .nh3-prediction-example {
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:500px;
+  max-width:calc(100% - 48px);
+  height:auto;
+  margin:16px 0 0;
+  display:block;
+}
 .reveal .nh3-prediction-uses {display:grid;gap:15px;margin:24px 38px 0;padding:0;list-style:none}
 .reveal .nh3-prediction-uses li {display:flex;align-items:center;gap:14px;font-size:25px;line-height:1.18}
 .reveal .nh3-prediction-uses svg {flex:0 0 35px;width:35px;height:35px;fill:none;stroke:#4c7451;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -1109,15 +1205,26 @@
   border-bottom:1px solid #216a70;
 }
 .reveal .nh3-challenge-methods {display:grid;grid-template-columns:1fr 1fr;gap:38px;text-align:center}
-.reveal .nh3-challenge-methods img {display:block;width:100%;height:216px;object-fit:contain;margin:10px auto}
-.reveal .nh3-challenge-photo {position:relative}
+.reveal .nh3-challenge-methods img {display:block;width:100%;height:216px;max-width:none;object-fit:contain;margin:10px auto}
+.reveal .nh3-challenge-photo {
+  position:relative;
+  width:min(100%, calc(216px * 1013 / 473));
+  margin-inline:auto;
+}
+.reveal .nh3-challenge-photo::after {
+  right:6px;
+  bottom:6px;
+  padding:1px 5px;
+  font-size:10px;
+}
+.reveal .nh3-challenge-methods .nh3-challenge-wind-tunnels {object-fit:cover;object-position:50% 70%}
 .reveal .nh3-method-label {
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
   width:275px;
 }
-.reveal :is(.nh3-method-label,.nh3-benchmark-label) {
+.reveal :is(.nh3-method-label,.nh3-benchmark-label,.standard-ml-measurement-note) {
   position:absolute;
   box-sizing:border-box;
   padding:10px 12px;
@@ -1128,6 +1235,17 @@
   font-size:28px;
   font-weight:bold;
   line-height:1.15;
+}
+.reveal .standard-ml-measurement-note {
+  top:122px;
+  right:60px;
+  margin:0;
+  padding:9px 14px;
+  background:white;
+  font-size:25px;
+  font-weight:normal;
+  text-align:center;
+  pointer-events:none;
 }
 .reveal .nh3-challenge-panels:has(.nh3-challenge-measurements.visible) .nh3-challenge-process,
 .reveal .nh3-challenge-panels:has(.nh3-challenge-emerging.visible) .nh3-challenge-measurements {
@@ -1377,12 +1495,15 @@
 .reveal .nh3-intro-chapter-boxes .nh3-chapter-label {display:grid;gap:4px;line-height:1.15}
 .reveal .nh3-intro-chapter-boxes .nh3-chapter-label small {line-height:1.2}
 .reveal .nh3-intro-chapter-boxes .branch {background:rgba(255,255,255,.5);border-color:#216a70}
-.reveal .nh3-intro-chapter-boxes.static-roadmap .n1,
-.reveal .nh3-intro-chapter-boxes.dynamic-roadmap:not(:has(.chapter-one-recap.visible)) .n1,
-.reveal .nh3-intro-chapter-boxes.dynamic-roadmap:has(.chapter-one-recap.visible) .n2,
-.reveal .nh3-intro-chapter-boxes.transfer-roadmap .n3,
-.reveal .nh3-intro-chapter-boxes.physics-roadmap .n4 {background:#fff260}
-.reveal .nh3-intro-chapter-boxes.transfer-roadmap .n3 {outline-color:#216a70}
+.reveal :is(.static-roadmap,.dynamic-roadmap,.transfer-roadmap,.physics-roadmap) .node {opacity:.55}
+.reveal :is(.static-roadmap,.dynamic-roadmap:has(.chapter-recap.fade-out:not(.visible))) .n1,
+.reveal :is(.dynamic-roadmap:has(.chapter-recap.visible),.transfer-roadmap:has(.chapter-recap.fade-out:not(.visible))) .n2,
+.reveal :is(.transfer-roadmap:has(.chapter-recap.visible),.physics-roadmap:has(.chapter-recap.fade-out:not(.visible))) .n3,
+.reveal .physics-roadmap:not(:has(.chapter-recap.fade-out:not(.visible))) .n4 {
+  opacity:1;
+  background:#fff260;
+  outline:2px solid #216a70;
+}
 .reveal .nh3-rq-question {align-self:center;max-width:1120px;margin:0 auto;text-align:center}
 .reveal .nh3-rq-question .kicker {margin:0 0 14px}
 .reveal .nh3-rq-question h3 {margin:0;font-size:40px;line-height:1.18;color:#243a43;text-wrap:balance}
