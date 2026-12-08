@@ -355,6 +355,7 @@
 <path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 46.089844 84.449219 L 50.324219 84.449219 "/>
 <path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 46.089844 38.183594 L 50.324219 38.183594 "/>
 <path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 82.957031 287.96875 L 82.957031 283.734375 "/>
+<path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 124.660156 287.96875 L 124.660156 283.734375 "/>
 <path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 221.964844 287.96875 L 221.964844 283.734375 "/>
 <path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 360.976562 287.96875 L 360.976562 283.734375 "/>
 <path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 499.984375 287.96875 L 499.984375 283.734375 "/>
@@ -362,6 +363,10 @@
 <path fill="none" stroke-width="1.648967" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(20%, 20%, 20%)" stroke-opacity="1" stroke-miterlimit="10" d="M 778.007812 287.96875 L 778.007812 283.734375 "/>
 <g fill="rgb(14.117647%, 22.745098%, 26.27451%)" fill-opacity="1">
 <use xlink:href="#glyph-0-0" x="79.457031" y="300.473633"/>
+</g>
+<g fill="rgb(14.117647%, 22.745098%, 26.27451%)" fill-opacity="1">
+<use xlink:href="#glyph-0-4" x="117.660156" y="300.473633"/>
+<use xlink:href="#glyph-0-0" x="124.660156" y="300.473633"/>
 </g>
 <g fill="rgb(14.117647%, 22.745098%, 26.27451%)" fill-opacity="1">
 <use xlink:href="#glyph-0-2" x="211.464844" y="300.473633"/>

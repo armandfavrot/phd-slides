@@ -1525,7 +1525,7 @@
 .reveal .nh3-rq-transfer-arrow {text-align:center;font-size:23px;color:#216a70}
 .reveal .nh3-rq-transfer-arrow svg {width:150px;height:30px}
 
-.reveal .nh3-transfer-question > h2 {
+.reveal :is(.nh3-transfer-question,.nh3-physical-question) > h2 {
   position:absolute;
   inset:0;
   display:grid;

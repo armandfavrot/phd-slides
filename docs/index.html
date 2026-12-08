@@ -49,7 +49,7 @@
       margin-left: 2em;
     }  </style>
   <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-136b6d618e7c0d2fa99aa9eaf712447c.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=098e52852613">
   <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -2770,7 +2770,7 @@ Negative increments and cumulative emissions above the applied TAN are possible.
 <section id="bidirectional-rnn-changing-the-future-can-change-the-past" class="slide level2 extensions-slide">
 <h2>Bidirectional RNN: changing the future can change the past</h2>
 <div class="extensions-stage">
-<p><img class="chart fragment fade-in-then-out" data-fragment-index="0" src="assets/extensions-original.svg" alt="Predicted emissions for the original input sequence"> <img class="chart fragment fade-in-then-out" data-fragment-index="1" src="assets/extensions-120.svg" alt="Predicted emissions for the original sequence and the extension to 120 hours"> <img class="chart fragment fade-in-then-out" data-fragment-index="2" src="assets/extensions-120-marker.svg" alt="A dotted vertical line at about 30 hours marks where the original and 120-hour predictions begin to diverge"> <img class="chart fragment fade-in-then-out" data-fragment-index="3" src="assets/extensions-240.svg" alt="Predicted emissions for the original sequence and extensions to 120 and 240 hours"> <img class="chart fragment" data-fragment-index="4" src="assets/extensions.svg" alt="Predicted emissions for the original sequence and extensions to 120, 240 and 480 hours"></p>
+<p><img class="chart fragment fade-in-then-out" data-fragment-index="0" src="assets/extensions-original.svg" alt="Predicted emissions for the original input sequence"> <img class="chart fragment fade-in-then-out" data-fragment-index="1" src="assets/extensions-120.svg" alt="Predicted emissions for the original sequence and the extension to 120 hours"> <img class="chart fragment fade-in-then-out" data-fragment-index="2" src="assets/extensions-120-marker.svg?v=098e52852613" alt="A dotted vertical line at about 30 hours marks where the original and 120-hour predictions begin to diverge"> <img class="chart fragment fade-in-then-out" data-fragment-index="3" src="assets/extensions-240.svg" alt="Predicted emissions for the original sequence and extensions to 120 and 240 hours"> <img class="chart fragment" data-fragment-index="4" src="assets/extensions.svg" alt="Predicted emissions for the original sequence and extensions to 120, 240 and 480 hours"></p>
 </div>
 <div class="takeaway">
 A bidirectional RNN uses both past and future inputs. <span class="fragment" data-fragment-index="4">The extended predictions also fail to plateau.</span>
@@ -2789,6 +2789,9 @@ A bidirectional RNN uses both past and future inputs. <span class="fragment" dat
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="physical-emissions-research-question" class="slide level2 nh3-physical-question">
+<h2>How can dynamic machine learning models better respect the physical behaviour of ammonia emissions?</h2>
 </section>
 <section id="physically-realistic-dynamic-model" class="slide level2 physical-progression">
 <h2>Toward a more physically realistic dynamic model</h2>
@@ -2878,7 +2881,7 @@ fraction of applied TAN emitted by time <span class="math inline">\(t\)</span>
 <span class="math inline">\(\Delta E_t\)</span>
 </dt>
 <dd>
-fraction emitted between <span class="math inline">\(t\)</span> and <span class="math inline">\(t+\Delta t\)</span>
+fraction emitted in the interval <span class="math inline">\([t,\ t + \Delta t]\)</span>
 </dd>
 <dt>
 <span class="math inline">\(R_t = 1-E_t\)</span>
@@ -3021,7 +3024,7 @@ fraction of applied TAN remaining at time <span class="math inline">\(t\)</span>
     <img src="figures/other/article_2.png" alt="Publication associated with the second conclusion">
   </div>
   <div class="main-conclusions-article fragment current-visible" data-fragment-index="4" style="grid-row:4 / 6">
-    <img src="figures/other/article_3.png" alt="Publication associated with the third conclusion">
+    <img src="figures/other/article_3.png?v=098e52852613" alt="Publication associated with the third conclusion">
   </div>
 </div>
 </section>
